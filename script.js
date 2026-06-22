@@ -26,7 +26,6 @@ const emailConfig = {
 
 let entered = false;
 let startTouchY = 0;
-let lastTouchY = 0;
 let loaderDistance = 0;
 let moodTimer = null;
 let holdTimer = null;
@@ -116,7 +115,6 @@ window.addEventListener("touchstart", (event) => {
   if (entered) return;
 
   startTouchY = event.touches[0].clientY;
-  lastTouchY = startTouchY;
   loaderDistance = 0;
 }, { passive: true });
 
@@ -125,8 +123,6 @@ window.addEventListener("touchmove", (event) => {
 
   const currentY = event.touches[0].clientY;
   const distance = startTouchY - currentY;
-
-  lastTouchY = currentY;
 
   if (distance > 0) {
     loaderDistance = distance;
@@ -177,7 +173,7 @@ navLinks.forEach((link) => {
 });
 
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 820) {
+  if (window.innerWidth > 760) {
     if (menuBtn) {
       menuBtn.classList.remove("active");
     }
